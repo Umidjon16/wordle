@@ -1,0 +1,169 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#111118;
+  --surf:#1c1c28;
+  --surf2:#252535;
+  --border:rgba(255,255,255,0.08);
+  --text:#f0f0f5;
+  --muted:#6b6b8a;
+  --green:#4caf7d;
+  --yellow:#e2b14a;
+  --gray:#3a3a50;
+  --green-bg:rgba(76,175,125,0.15);
+  --yellow-bg:rgba(226,177,74,0.15);
+  --radius:12px;
+}
+
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+.app{height:100vh;display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+/* SCREENS */
+.screen{display:none;flex-direction:column;align-items:center;height:100%;padding:20px 16px;gap:14px;overflow-y:auto}
+.screen.active{display:flex}
+
+/* TITLE */
+.menu-top{text-align:center;padding-top:8px}
+.game-title{font-size:2.4rem;font-weight:900;letter-spacing:2px;line-height:1}
+.title-w{color:#e94560}
+.title-o{color:#e2b14a}
+.title-r{color:#4caf7d}
+.title-d{color:#4a9eff}
+.title-l{color:#e94560}
+.title-e{color:#e2b14a}
+.title-plus{font-size:1rem;color:var(--muted);vertical-align:super}
+.menu-sub{color:var(--muted);font-size:0.85rem;margin-top:6px}
+
+/* SECTION LABEL */
+.section-label{align-self:flex-start;font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* LANG GRID */
+.lang-grid{display:flex;gap:8px;width:100%}
+.lang-btn{flex:1;padding:11px 6px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surf);color:var(--muted);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all .15s}
+.lang-btn.active{border-color:#4a9eff;color:#4a9eff;background:rgba(74,158,255,0.1)}
+.lang-btn:active{transform:scale(0.95)}
+
+/* LEN GRID */
+.len-grid{display:flex;gap:8px;width:100%}
+.len-btn{flex:1;padding:11px 4px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surf);color:var(--muted);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all .15s}
+.len-btn.active{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.len-btn:active{transform:scale(0.95)}
+
+/* START BTN */
+.btn-start{width:100%;padding:15px;border:none;border-radius:var(--radius);background:linear-gradient(135deg,#4caf7d,#2e8b5a);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;transition:all .15s;letter-spacing:.5px;box-shadow:0 4px 20px rgba(76,175,125,0.3)}
+.btn-start:active{transform:scale(0.97)}
+
+/* STATS */
+.stats-row{display:flex;gap:10px;width:100%;margin-top:4px}
+.stat-box{flex:1;background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:12px 8px;text-align:center}
+.stat-num{display:block;font-size:1.5rem;font-weight:900;color:var(--text)}
+.stat-lbl{display:block;font-size:0.7rem;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:1px}
+
+/* GAME NAV */
+.game-nav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:400px}
+.nav-back{background:var(--surf);border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:8px 14px;font-size:0.82rem;cursor:pointer;transition:all .15s}
+.nav-back:active{transform:scale(0.95)}
+.game-info{display:flex;gap:6px;align-items:center}
+.info-lang{background:rgba(74,158,255,0.15);color:#4a9eff;border:1px solid rgba(74,158,255,0.3);border-radius:20px;padding:4px 10px;font-size:0.75rem;font-weight:700;letter-spacing:1px}
+.info-len{background:var(--green-bg);color:var(--green);border:1px solid rgba(76,175,125,0.3);border-radius:20px;padding:4px 10px;font-size:0.75rem;font-weight:700}
+.nav-hint{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:1rem;cursor:pointer;transition:all .15s}
+.nav-hint:active{transform:scale(0.95)}
+
+/* ATTEMPT COUNTER */
+.attempt-counter{font-size:0.78rem;color:var(--muted);font-weight:600;letter-spacing:.5px}
+
+/* GRID */
+.grid-wrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%;overflow:hidden}
+.grid{display:flex;flex-direction:column;gap:6px;align-items:center}
+.grid-row{display:flex;gap:6px}
+
+.cell{
+  width:var(--cell-sz,52px);
+  height:var(--cell-sz,52px);
+  border:2px solid var(--border);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:var(--cell-fs,1.4rem);
+  font-weight:900;
+  background:var(--surf);
+  color:var(--text);
+  transition:border-color .1s;
+  position:relative;
+  user-select:none;
+  text-transform:uppercase;
+}
+.cell.filled{border-color:var(--muted)}
+.cell.correct{background:var(--green);border-color:var(--green);color:#fff;animation:flip .4s ease}
+.cell.present{background:var(--yellow);border-color:var(--yellow);color:#111;animation:flip .4s ease}
+.cell.absent{background:var(--gray);border-color:var(--gray);color:var(--muted);animation:flip .4s ease}
+.cell.pop{animation:cellPop .15s ease}
+.cell.shake{animation:shake .4s ease}
+
+@keyframes flip{
+  0%{transform:scaleY(1)}
+  50%{transform:scaleY(0);opacity:.5}
+  100%{transform:scaleY(1)}
+}
+@keyframes cellPop{
+  0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+
+/* KEYBOARD */
+.keyboard{width:100%;max-width:400px;display:flex;flex-direction:column;gap:6px;padding-bottom:8px}
+.kb-row{display:flex;justify-content:center;gap:5px}
+
+.kb-key{
+  min-width:32px;
+  height:44px;
+  padding:0 6px;
+  border:none;
+  border-radius:8px;
+  background:var(--surf2);
+  color:var(--text);
+  font-size:0.8rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .1s;
+  display:flex;align-items:center;justify-content:center;
+  flex:1;
+  max-width:42px;
+  text-transform:uppercase;
+}
+.kb-key.wide{max-width:60px;font-size:0.7rem}
+.kb-key:active{transform:scale(0.9);opacity:.8}
+.kb-key.correct{background:var(--green);color:#fff}
+.kb-key.present{background:var(--yellow);color:#111}
+.kb-key.absent{background:var(--gray);color:var(--muted)}
+
+/* OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(10,10,18,.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:100;animation:fadeIn .25s ease}
+.overlay.hidden{display:none}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.overlay-card{background:var(--surf);border:1px solid var(--border);border-radius:24px;padding:32px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(90vw,320px);animation:slideUp .3s ease;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+@keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.overlay-emoji{font-size:3rem;line-height:1}
+.overlay-title{font-size:1.7rem;font-weight:900}
+.overlay-word{color:var(--muted);font-size:.9rem}
+.overlay-word strong{color:var(--text);font-size:1rem;letter-spacing:2px}
+.overlay-tries{color:var(--muted);font-size:.82rem}
+
+.overlay-btns{display:flex;gap:10px;width:100%;margin-top:6px}
+.btn-ov-primary{flex:1;padding:13px;border:none;border-radius:var(--radius);background:linear-gradient(135deg,#4caf7d,#2e8b5a);color:#fff;font-size:.9rem;font-weight:800;cursor:pointer;transition:all .15s}
+.btn-ov-primary:active{transform:scale(.96)}
+.btn-ov-secondary{flex:1;padding:13px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--muted);font-size:.9rem;font-weight:700;cursor:pointer;transition:all .15s}
+.btn-ov-secondary:active{transform:scale(.96)}
+
+/* TOASTS */
+.toast,.hint-toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--surf2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 18px;font-size:.85rem;font-weight:600;color:var(--text);z-index:200;white-space:nowrap;animation:toastIn .2s ease;max-width:90vw;text-align:center}
+.toast.hidden,.hint-toast.hidden{display:none}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}

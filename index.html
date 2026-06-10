@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Wordle+</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app">
+
+  <!-- MENU -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-top">
+      <div class="game-title">
+        <span class="title-w">W</span><span class="title-o">O</span><span class="title-r">R</span><span class="title-d">D</span><span class="title-l">L</span><span class="title-e">E</span>
+        <sup class="title-plus">+</sup>
+      </div>
+      <p class="menu-sub">So'zni top — harflardan o'yla</p>
+    </div>
+
+    <div class="section-label">Til tanlang</div>
+    <div class="lang-grid">
+      <button class="lang-btn active" data-lang="uz" onclick="selectLang('uz')">🇺🇿 O'zbek</button>
+      <button class="lang-btn" data-lang="ru" onclick="selectLang('ru')">🇷🇺 Rus</button>
+      <button class="lang-btn" data-lang="en" onclick="selectLang('en')">🇬🇧 Ingliz</button>
+    </div>
+
+    <div class="section-label">So'z uzunligi</div>
+    <div class="len-grid">
+      <button class="len-btn active" data-len="4" onclick="selectLen(4)">4 harf</button>
+      <button class="len-btn" data-len="5" onclick="selectLen(5)">5 harf</button>
+      <button class="len-btn" data-len="6" onclick="selectLen(6)">6 harf</button>
+      <button class="len-btn" data-len="7" onclick="selectLen(7)">7 harf</button>
+    </div>
+
+    <button class="btn-start" onclick="startGame()">O'yinni boshlash →</button>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-num" id="stat-played">0</span>
+        <span class="stat-lbl">O'yin</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-wins">0</span>
+        <span class="stat-lbl">G'alaba</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-streak">0</span>
+        <span class="stat-lbl">Ketma-ket</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="screen-game" class="screen">
+    <div class="game-nav">
+      <button class="nav-back" onclick="goMenu()">← Menu</button>
+      <div class="game-info">
+        <span class="info-lang" id="info-lang">UZ</span>
+        <span class="info-len" id="info-len">5 harf</span>
+      </div>
+      <button class="nav-hint" onclick="showHint()" id="hint-btn">💡</button>
+    </div>
+
+    <div class="attempt-counter" id="attempt-counter">0 urinish</div>
+
+    <div class="grid-wrap">
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="keyboard" id="keyboard"></div>
+  </div>
+
+  <!-- RESULT OVERLAY -->
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="overlay-emoji" id="ov-emoji">🎉</div>
+      <div class="overlay-title" id="ov-title">Zo'r!</div>
+      <div class="overlay-word">So'z: <strong id="ov-word"></strong></div>
+      <div class="overlay-tries" id="ov-tries"></div>
+      <div class="overlay-btns">
+        <button class="btn-ov-primary" onclick="restartGame()">Yana o'yna</button>
+        <button class="btn-ov-secondary" onclick="goMenu()">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HINT TOAST -->
+  <div id="hint-toast" class="hint-toast hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+
+</div>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
